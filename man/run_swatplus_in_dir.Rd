@@ -4,10 +4,12 @@
 \alias{run_swatplus_in_dir}
 \title{Run SWAT+ in a directory}
 \usage{
-run_swatplus_in_dir(dir)
+run_swatplus_in_dir(dir, swatplus_bin = "swatplus")
 }
 \arguments{
 \item{dir}{Character. Path to a SWAT+ TxtInOut_* directory.}
+
+\item{swatplus_bin}{Character. Path to the SWAT+ binary.}
 }
 \value{
 Exit status from \code{system2()}.

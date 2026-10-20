@@ -25,7 +25,8 @@ run_swatplus <- function(x, opt, config) {
   dir <- sprintf("TxtInOut_%d", opt$worker_id)
   update_calibration_cal(dir, par_val)
 
-  run_swatplus_in_dir(dir)
+  swatplus_bin <- config$swatplus_bin %||% "swatplus"
+  run_swatplus_in_dir(dir, swatplus_bin)
 
   interval <- config$interval
   chaid <- sprintf("cha%03d", config$chaid)
@@ -56,12 +57,13 @@ run_swatplus <- function(x, opt, config) {
 #' Executes the SWAT+ model in the specified directory.
 #'
 #' @param dir Character. Path to a SWAT+ TxtInOut_* directory.
+#' @param swatplus_bin Character. Path to the SWAT+ binary.
 #'
 #' @return Exit status from \code{system2()}.
 #' @keywords internal
-run_swatplus_in_dir <- function(dir) {
+run_swatplus_in_dir <- function(dir, swatplus_bin = "swatplus") {
   old <- getwd()
   on.exit(setwd(old))
   setwd(dir)
-  system2("swatplus")
+  system2(swatplus_bin)
 }

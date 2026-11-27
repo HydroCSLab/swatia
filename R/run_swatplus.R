@@ -53,14 +53,18 @@ run_swatplus <- function(config, x, opt = NULL) {
   obj_c <- config$calc_obj(config$obs_c, sim_c)
   obj_v <- config$calc_obj(config$obs_v, sim_v)
 
-  utils::write.table(
-    sprintf("%d,%f,%f,%s", run, obj_c, obj_v, paste(x, collapse = ",")),
-    config$obj_txt,
-    quote = FALSE,
-    row.names = FALSE,
-    col.names = FALSE,
-    append = TRUE
-  )
+  if (is.null(opt)) {
+    cat(sprintf("%d,%f,%f,%s", run, obj_c, obj_v, paste(x, collapse = ",")))
+  } else {
+    utils::write.table(
+      sprintf("%d,%f,%f,%s", run, obj_c, obj_v, paste(x, collapse = ",")),
+      config$obj_txt,
+      quote = FALSE,
+      row.names = FALSE,
+      col.names = FALSE,
+      append = TRUE
+    )
+  }
 
   obj_c
 }

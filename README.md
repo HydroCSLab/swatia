@@ -35,14 +35,16 @@ swatia::install_swatia_cli()
 ## Usage
 
 ```bash
-swatia [options] <command> [args]
+Usage: swatia [options] <command> [args]
 
 Options:
   -c, --config=PATH    Path to configuration file (default: ./config.R)
   -h, --help           Show this help message
 
 Commands:
-  run-ispso    [best-par.txt]
+  run-ispso    [par.txt]
+  run-par       par.txt
+  run-best     [obj.txt]
   get-best-obj [obj.txt]
   get-best-x   [obj.txt]
   get-best-par [obj.txt]

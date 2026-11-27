@@ -4,10 +4,10 @@
 \alias{get_best_x}
 \title{Get best normalized parameter vector}
 \usage{
-get_best_x(obj_txt)
+get_best_x(obj_file)
 }
 \arguments{
-\item{obj_txt}{Character. Path to objective log file.}
+\item{obj_file}{Character. Path to objective log file.}
 }
 \value{
 Numeric vector.

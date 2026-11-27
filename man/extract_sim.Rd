@@ -4,7 +4,7 @@
 \alias{extract_sim}
 \title{Extract simulated discharge}
 \usage{
-extract_sim(dir, interval, chaid, sim_txt)
+extract_sim(dir, interval, chaid, sim_file)
 }
 \arguments{
 \item{dir}{Character. Path to a TxtInOut_* directory.}

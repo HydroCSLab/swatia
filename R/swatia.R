@@ -94,15 +94,15 @@ Commands:
   }
 
   if (pa$cmd %in% c("run_ispso", "run_par")) {
-    par_txt <- if (length(pa$rest) >= 1) pa$rest[[1]] else NULL
-    if (is.null(par_txt)) {
+    par_file <- if (length(pa$rest) >= 1) pa$rest[[1]] else NULL
+    if (is.null(par_file)) {
       if (pa$cmd == "run_par") {
         stop("Missing required argument: par.txt")
       }
       x <- NULL
     } else {
       par <- utils::read.table(
-        par_txt,
+        par_file,
         sep = "=",
         strip.white = TRUE
       )
@@ -118,10 +118,10 @@ Commands:
       }
     }
   } else {
-    obj_txt <- if (length(pa$rest) >= 1) {
+    obj_file <- if (length(pa$rest) >= 1) {
       pa$rest[[1]]
     } else {
-      config$obj_txt
+      config$obj_file
     }
   }
 
@@ -136,19 +136,19 @@ Commands:
       0L
     },
     run_best = {
-      run_swatplus(config, unlist(get_best_x(obj_txt)))
+      run_swatplus(config, unlist(get_best_x(obj_file)))
       0L
     },
     get_best_obj = {
-      cat(get_best_obj(obj_txt), sep = "\n")
+      cat(get_best_obj(obj_file), sep = "\n")
       0L
     },
     get_best_x = {
-      print_list(get_best_x(obj_txt))
+      print_list(get_best_x(obj_file))
       0L
     },
     get_best_par = {
-      print_list(get_best_par(config, obj_txt))
+      print_list(get_best_par(config, obj_file))
       0L
     },
     {

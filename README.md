@@ -137,16 +137,19 @@ config <- list(
     )
   ),
 
-  txtinout = "../TxtInOut",
+  template_dir = "../TxtInOut",
+  worker_dir_prefix = "TxtInOut_",
+  best_worker_dir = "TxtInOut_best",
+
   chaid = 55, # USGS gage 13010065
   #chaid = 196, # USGS gage 13022500
   #chaid = 143, # USGS gage? Upper Snake outlet
   interval = "daily",
-  obs_txt = "../obs-day-13010065.txt",
+  obs_file = "../obs-day-13010065.txt",
   num_obs_c = 3288,
 
-  obj_txt = "obj-day.txt",
-  best_obj_txt = "obj-mon-best.txt",
+  obj_file = "obj-day.txt",
+  best_obj_file = "obj-mon-best.txt",
 
   # objective function: 1 - NSE
   calc_obj = function(obs, sim) {
@@ -163,10 +166,10 @@ config <- within(config, {
     S = ispso::ispso_swarm_size(par),
     maxiter = 30
   )
-  fmt_sim_txt <- function(run){
+  fmt_sim_file <- function(run){
     sprintf("sim/sim-%s-%05d.txt", suffix, run)
   }
-  best_sim_txt <- sprintf("sim/sim-%s-best.txt", suffix)
+  best_sim_file <- sprintf("sim/sim-%s-best.txt", suffix)
 })
 ```
 

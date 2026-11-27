@@ -4,11 +4,11 @@
 \alias{load_config}
 \title{Load a SWATIA configuration file}
 \usage{
-load_config(path)
+load_config(config_file)
 }
 \arguments{
-\item{path}{Character. Path to a SWATIA configuration file to be read and
-parsed.}
+\item{config_file}{Character. Path to a SWATIA configuration file to be read
+and parsed.}
 }
 \value{
 List. A SWATIA configuration object containing model, parameter, and

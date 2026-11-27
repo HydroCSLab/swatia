@@ -24,16 +24,16 @@ run_swatplus <- function(config, x, opt = NULL) {
   )
 
   if (is.null(opt)) {
-    dir <- "TxtInOut_best"
+    dir <- config$best_worker_dir
     if (!file.exists(dir)) {
-      copy_dir(config$txtinout, dir)
+      copy_dir(config$template_dir, dir)
       update_print_prt(dir, config$interval)
     }
-    sim_txt <- config$best_sim_txt
+    sim_file <- config$best_sim_file
   } else {
-    dir <- sprintf("TxtInOut_%d", opt$worker_id)
+    dir <- sprintf("%s%d", config$worker_dir_prefix, opt$worker_id)
     run <- opt$run
-    sim_txt <- config$fmt_sim_txt(run)
+    sim_file <- config$fmt_sim_file(run)
   }
 
   update_calibration_cal(dir, par_val)
@@ -44,7 +44,7 @@ run_swatplus <- function(config, x, opt = NULL) {
   interval <- config$interval
   chaid <- sprintf("cha%03d", config$chaid)
 
-  sim <- extract_sim(dir, interval, chaid, sim_txt)
+  sim <- extract_sim(dir, interval, chaid, sim_file)
   sim_c <- sim[1:config$num_obs_c]
   sim_v <- sim[(config$num_obs_c + 1):config$num_obs]
   obj_c <- config$calc_obj(config$obs_c, sim_c)
@@ -64,7 +64,7 @@ run_swatplus <- function(config, x, opt = NULL) {
           paste(x, collapse = ",")
         )
       ),
-      config$best_obj_txt,
+      config$best_obj_file,
       quote = FALSE,
       row.names = FALSE,
       col.names = FALSE
@@ -72,7 +72,7 @@ run_swatplus <- function(config, x, opt = NULL) {
   } else {
     utils::write.table(
       sprintf("%d,%f,%f,%s", run, obj_c, obj_v, paste(x, collapse = ",")),
-      config$obj_txt,
+      config$obj_file,
       quote = FALSE,
       row.names = FALSE,
       col.names = FALSE,

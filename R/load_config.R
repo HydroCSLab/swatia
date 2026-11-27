@@ -3,13 +3,13 @@
 #' Reads a SWATIA configuration file from disk and returns a validated
 #' configuration object for use in calibration or simulation workflows.
 #'
-#' @param path Character. Path to a SWATIA configuration file to be read and
-#'   parsed.
+#' @param config_file Character. Path to a SWATIA configuration file to be read
+#'   and parsed.
 #'
 #' @return List. A SWATIA configuration object containing model, parameter, and
 #'   calibration settings.
 #' @export
-load_config <- function(path) {
+load_config <- function(config_file) {
   validate_par <- function(par) {
     allowed_change_types <- c("absval", "abschg", "pctchg", "relchg")
 
@@ -54,7 +54,7 @@ load_config <- function(path) {
   }
 
   read_obs <- function(config) {
-    obs <- utils::read.table(config$obs_txt)[[1]]
+    obs <- utils::read.table(config$obs_file)[[1]]
 
     config$num_obs <- length(obs)
     stopifnot(config$num_obs_c < config$num_obs)
@@ -67,7 +67,7 @@ load_config <- function(path) {
 
   # Expects config.R to assign `config <- list(...)`
   e <- new.env(parent = baseenv())
-  sys.source(path, envir = e)
+  sys.source(config_file, envir = e)
   if (!exists("config", envir = e, inherits = FALSE)) {
     stop("Config file must define object `config`")
   }

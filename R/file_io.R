@@ -90,7 +90,7 @@ update_calibration_cal <- function(dir, par_val) {
 #'
 #' @return Numeric vector of simulated discharge values.
 #' @keywords internal
-extract_sim <- function(dir, interval, chaid, sim_txt) {
+extract_sim <- function(dir, interval, chaid, sim_file) {
   suffix <- switch(interval, daily = "day", monthly = "mon", yearly = "yr")
   path <- file.path(dir, sprintf("channel_sd_%s.txt", suffix))
 
@@ -115,7 +115,7 @@ extract_sim <- function(dir, interval, chaid, sim_txt) {
   }
 
   sim <- dt[[flo_out_col]][dt[[name_col]] == chaid]
-  utils::write.table(sim, sim_txt, row.names = FALSE, col.names = FALSE)
+  utils::write.table(sim, sim_file, row.names = FALSE, col.names = FALSE)
 
   invisible(sim)
 }

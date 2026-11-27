@@ -10,17 +10,21 @@
 #' @return List. Optimization results.
 #' @export
 run_ispso <- function(config, init_x = NULL) {
-  unlink(Sys.glob("TxtInOut_*"), recursive = FALSE, force = TRUE)
+  unlink(
+    Sys.glob(sprintf("%s*", config$worker_dir_prefix)),
+    recursive = FALSE,
+    force = TRUE
+  )
 
   nworkers <- min(config$control$S, parallelly::availableCores())
   ndim <- length(config$par)
 
-  check_calibration_cal(config$txtinout, names(config$par))
+  check_calibration_cal(config$template_dir, names(config$par))
 
   for (i in seq_len(nworkers)) {
-    txtinout <- sprintf("TxtInOut_%d", i)
-    copy_dir(config$txtinout, txtinout)
-    update_print_prt(txtinout, config$interval)
+    worker_dir <- sprintf("%s%d", config$worker_dir_prefix, i)
+    copy_dir(config$template_dir, worker_dir)
+    update_print_prt(worker_dir, config$interval)
   }
 
   utils::write.table(
@@ -28,7 +32,7 @@ run_ispso <- function(config, init_x = NULL) {
       "run,obj_c,obj_v,%s",
       paste(paste0("x_", names(config$par)), collapse = ",")
     ),
-    config$obj_txt,
+    config$obj_file,
     quote = FALSE,
     row.names = FALSE,
     col.names = FALSE

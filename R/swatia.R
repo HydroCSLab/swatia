@@ -11,7 +11,11 @@
 swatia <- function(args = commandArgs(trailingOnly = TRUE)) {
   print_usage <- function(status = 1L) {
     cat(
-      "swatia [options] <command> [args]
+      "SWATIA ",
+      as.character(packageVersion("swatia")),
+      "
+
+Usage: swatia [options] <command> [args]
 
 Options:
   -c, --config=PATH    Path to configuration file (default: ./config.R)
@@ -24,7 +28,8 @@ Commands:
   get-best-obj [obj.txt]
   get-best-x   [obj.txt]
   get-best-par [obj.txt]
-\n"
+",
+      sep = ""
     )
     status
   }
@@ -128,7 +133,7 @@ Commands:
       run_swatplus(config, x)
       0L
     },
-    run_best_par = {
+    run_best = {
       run_swatplus(config, get_best_x(obj_txt))
       0L
     },

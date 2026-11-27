@@ -24,18 +24,18 @@ run_swatplus <- function(config, x, opt = NULL) {
   )
 
   if (is.null(opt)) {
-    worker_id <- run <- 0
-    txtinout <- sprintf("TxtInOut_%d", worker_id)
-    if (!file.exists(txtinout)) {
-      copy_dir(config$txtinout, txtinout)
-      update_print_prt(txtinout, config$interval)
+    dir <- "TxtInOut_best"
+    if (!file.exists(dir)) {
+      copy_dir(config$txtinout, dir)
+      update_print_prt(dir, config$interval)
     }
+    sim_txt <- config$best_sim_txt
   } else {
-    worker_id <- opt$worker_id
+    dir <- sprintf("TxtInOut_%d", opt$worker_id)
     run <- opt$run
+    sim_txt <- config$fmt_sim_txt(run)
   }
 
-  dir <- sprintf("TxtInOut_%d", worker_id)
   update_calibration_cal(dir, par_val)
 
   swatplus_bin <- config$swatplus_bin %||% "swatplus"
@@ -44,9 +44,6 @@ run_swatplus <- function(config, x, opt = NULL) {
   interval <- config$interval
   chaid <- sprintf("cha%03d", config$chaid)
 
-  suffix <- switch(interval, daily = "day", monthly = "mon", yearly = "yr")
-  sim_txt <- config$fmt_sim_txt(run)
-
   sim <- extract_sim(dir, interval, chaid, sim_txt)
   sim_c <- sim[1:config$num_obs_c]
   sim_v <- sim[(config$num_obs_c + 1):config$num_obs]
@@ -54,7 +51,24 @@ run_swatplus <- function(config, x, opt = NULL) {
   obj_v <- config$calc_obj(config$obs_v, sim_v)
 
   if (is.null(opt)) {
-    cat(sprintf("%d,%f,%f,%s", run, obj_c, obj_v, paste(x, collapse = ",")))
+    utils::write.table(
+      c(
+        sprintf(
+          "run,obj_c,obj_v,%s",
+          paste(paste0("x_", names(config$par)), collapse = ",")
+        ),
+        sprintf(
+          "best,%f,%f,%s",
+          obj_c,
+          obj_v,
+          paste(x, collapse = ",")
+        )
+      ),
+      config$best_obj_txt,
+      quote = FALSE,
+      row.names = FALSE,
+      col.names = FALSE
+    )
   } else {
     utils::write.table(
       sprintf("%d,%f,%f,%s", run, obj_c, obj_v, paste(x, collapse = ",")),

@@ -53,6 +53,18 @@ load_config <- function(path) {
     invisible(TRUE)
   }
 
+  read_obs <- function(config) {
+    obs <- utils::read.table(config$obs_txt)[[1]]
+
+    config$num_obs <- length(obs)
+    stopifnot(config$num_obs_c < config$num_obs)
+
+    config$obs_c <- obs[1:config$num_obs_c]
+    config$obs_v <- obs[(config$num_obs_c + 1):config$num_obs]
+
+    config
+  }
+
   # Expects config.R to assign `config <- list(...)`
   e <- new.env(parent = baseenv())
   sys.source(path, envir = e)
@@ -64,5 +76,5 @@ load_config <- function(path) {
   validate_par(config$par)
   validate_interval(config$interval)
 
-  config
+  read_obs(config)
 }

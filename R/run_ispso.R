@@ -10,14 +10,6 @@
 #' @return List. Optimization results.
 #' @export
 run_ispso <- function(config, init_x = NULL) {
-  obs <- utils::read.table(config$obs_txt)[[1]]
-
-  config$num_obs <- length(obs)
-  stopifnot(config$num_obs_c < config$num_obs)
-
-  config$obs_c <- obs[1:config$num_obs_c]
-  config$obs_v <- obs[(config$num_obs_c + 1):config$num_obs]
-
   unlink(Sys.glob("TxtInOut_*"), recursive = FALSE, force = TRUE)
 
   nworkers <- min(config$control$S, parallelly::availableCores())

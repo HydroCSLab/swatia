@@ -113,7 +113,9 @@ Commands:
         rng <- config$par[[par]]$range
         x <- c(x, (val - rng[1]) / (rng[2] - rng[1]))
       }
-      x <- matrix(x, 1)
+      if (pa$cmd == "run_ispso") {
+        x <- matrix(x, 1)
+      }
     }
   } else {
     obj_txt <- if (length(pa$rest) >= 1) {
@@ -134,7 +136,7 @@ Commands:
       0L
     },
     run_best = {
-      run_swatplus(config, get_best_x(obj_txt))
+      run_swatplus(config, unlist(get_best_x(obj_txt)))
       0L
     },
     get_best_obj = {

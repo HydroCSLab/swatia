@@ -63,7 +63,7 @@ run_ispso <- function(config, init_x = NULL) {
   )
 
   ret <- ispso::ispso(
-    function(x, opt) run_swatplus(x, opt, config),
+    function(x, opt) run_swatplus(config, x, opt),
     bounds,
     config$control,
     init_pos = init_x

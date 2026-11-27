@@ -144,11 +144,14 @@ config <- list(
   num_obs_c = 3288,
 
   obj_txt = "obj-day.txt",
+  best_obj_txt = "obj-mon-best.txt",
 
   # objective function: 1 - NSE
   calc_obj = function(obs, sim) {
     sum((obs - sim)^2) / sum((obs - mean(obs))^2)
-  }
+  },
+
+  swatplus_bin = "swatplus_rev61.0.1_64rel_linux"
 )
 
 suffix <- switch(config$interval, daily = "day", monthly = "mon", yearly = "yr")
@@ -161,6 +164,7 @@ config <- within(config, {
   fmt_sim_txt <- function(run){
     sprintf("sim/sim-%s-%05d.txt", suffix, run)
   }
+  best_sim_txt <- sprintf("sim/sim-%s-best.txt", suffix)
 })
 ```
 

@@ -25,6 +25,11 @@ run_swatplus <- function(config, x, opt = NULL) {
 
   if (is.null(opt)) {
     worker_id <- run <- 0
+    txtinout <- sprintf("TxtInOut_%d", worker_id)
+    if (!file.exists(txtinout)) {
+      copy_dir(config$txtinout, txtinout)
+      update_print_prt(txtinout, config$interval)
+    }
   } else {
     worker_id <- opt$worker_id
     run <- opt$run

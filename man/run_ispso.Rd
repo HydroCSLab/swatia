@@ -4,12 +4,12 @@
 \alias{run_ispso}
 \title{Run ISPSO calibration}
 \usage{
-run_ispso(config, best_x = NULL)
+run_ispso(config, init_x = NULL)
 }
 \arguments{
 \item{config}{List. SWATIA configuration object.}
 
-\item{best_x}{Numeric vector, optional. Initial parameter vector for warm
+\item{init_x}{Numeric vector, optional. Initial parameter vector for warm
 start.}
 }
 \value{

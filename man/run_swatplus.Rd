@@ -4,14 +4,15 @@
 \alias{run_swatplus}
 \title{Evaluate the objective function}
 \usage{
-run_swatplus(x, opt, config)
+run_swatplus(config, x, opt = NULL)
 }
 \arguments{
+\item{config}{List. SWATIA configuration object.}
+
 \item{x}{Numeric vector. Normalized parameter values in \code{[0, 1]}.}
 
-\item{opt}{List. Runtime options (e.g., worker ID, iteration, run number).}
-
-\item{config}{List. SWATIA configuration object.}
+\item{opt}{List, optional. Runtime options (e.g., worker ID, iteration, run
+number).}
 }
 \value{
 Numeric scalar. Calibration objective value.

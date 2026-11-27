@@ -3,13 +3,14 @@
 #' Updates parameters, runs SWAT+, extracts simulated discharge, computes
 #' calibration and validation objective values, and records results.
 #'
-#' @param x Numeric vector. Normalized parameter values in \code{[0, 1]}.
-#' @param opt List. Runtime options (e.g., worker ID, iteration, run number).
 #' @param config List. SWATIA configuration object.
+#' @param x Numeric vector. Normalized parameter values in \code{[0, 1]}.
+#' @param opt List, optional. Runtime options (e.g., worker ID, iteration, run
+#'   number).
 #'
 #' @return Numeric scalar. Calibration objective value.
 #' @keywords internal
-run_swatplus <- function(x, opt, config) {
+run_swatplus <- function(config, x, opt = NULL) {
   x[x < 0] <- 0
   x[x > 1] <- 1
   par_min <- sapply(config$par, function(x) x$range[1])
@@ -22,7 +23,14 @@ run_swatplus <- function(x, opt, config) {
     row.names = NULL
   )
 
-  dir <- sprintf("TxtInOut_%d", opt$worker_id)
+  if (is.null(opt)) {
+    worker_id <- run <- 0
+  } else {
+    worker_id <- opt$worker_id
+    run <- opt$run
+  }
+
+  dir <- sprintf("TxtInOut_%d", worker_id)
   update_calibration_cal(dir, par_val)
 
   swatplus_bin <- config$swatplus_bin %||% "swatplus"
@@ -32,7 +40,7 @@ run_swatplus <- function(x, opt, config) {
   chaid <- sprintf("cha%03d", config$chaid)
 
   suffix <- switch(interval, daily = "day", monthly = "mon", yearly = "yr")
-  sim_txt <- config$fmt_sim_txt(opt$run)
+  sim_txt <- config$fmt_sim_txt(run)
 
   sim <- extract_sim(dir, interval, chaid, sim_txt)
   sim_c <- sim[1:config$num_obs_c]
@@ -41,7 +49,7 @@ run_swatplus <- function(x, opt, config) {
   obj_v <- config$calc_obj(config$obs_v, sim_v)
 
   utils::write.table(
-    sprintf("%d,%f,%f,%s", opt$run, obj_c, obj_v, paste(x, collapse = ",")),
+    sprintf("%d,%f,%f,%s", run, obj_c, obj_v, paste(x, collapse = ",")),
     config$obj_txt,
     quote = FALSE,
     row.names = FALSE,

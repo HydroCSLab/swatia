@@ -4,12 +4,12 @@
 #' the provided configuration.
 #'
 #' @param config List. SWATIA configuration object.
-#' @param best_x Numeric vector, optional. Initial parameter vector for warm
+#' @param init_x Numeric vector, optional. Initial parameter vector for warm
 #'   start.
 #'
 #' @return List. Optimization results.
 #' @export
-run_ispso <- function(config, best_x = NULL) {
+run_ispso <- function(config, init_x = NULL) {
   obs <- utils::read.table(config$obs_txt)[[1]]
 
   config$num_obs <- length(obs)
@@ -66,7 +66,7 @@ run_ispso <- function(config, best_x = NULL) {
     function(x, opt) run_swatplus(x, opt, config),
     bounds,
     config$control,
-    init_pos = best_x
+    init_pos = init_x
   )
 
   invisible(ret)

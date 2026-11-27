@@ -18,7 +18,9 @@ Options:
   -h, --help           Show this help message
 
 Commands:
-  run-ispso    [best-par.txt]
+  run-ispso    [par.txt]
+  run-par       par.txt
+  run-best     [obj.txt]
   get-best-obj [obj.txt]
   get-best-x   [obj.txt]
   get-best-par [obj.txt]
@@ -86,8 +88,28 @@ Commands:
     stop("Too many arguments")
   }
 
-  if (pa$cmd == "run_ispso") {
-    best_par_txt <- if (length(pa$rest) >= 1) pa$rest[[1]] else NULL
+  if (pa$cmd %in% c("run_ispso", "run_par")) {
+    par_txt <- if (length(pa$rest) >= 1) pa$rest[[1]] else NULL
+    if (is.null(par_txt)) {
+      if (pa$cmd == "run_par") {
+        stop("Missing required argument: par.txt")
+      }
+      x <- NULL
+    } else {
+      par <- utils::read.table(
+        par_txt,
+        sep = "=",
+        strip.white = TRUE
+      )
+      colnames(par) <- c("par", "val")
+      x <- c()
+      for (par_name in names(config$par)) {
+        val <- par[par$par == par_name, "val"]
+        rng <- config$par[[par]]$range
+        x <- c(x, (val - rng[1]) / (rng[2] - rng[1]))
+      }
+      x <- matrix(x, 1)
+    }
   } else {
     obj_txt <- if (length(pa$rest) >= 1) {
       pa$rest[[1]]
@@ -99,24 +121,15 @@ Commands:
   status <- switch(
     pa$cmd,
     run_ispso = {
-      if (is.null(best_par_txt)) {
-        best_x <- NULL
-      } else {
-        best_par <- utils::read.table(
-          best_par_txt,
-          sep = "=",
-          strip.white = TRUE
-        )
-        colnames(best_par) <- c("par", "val")
-        best_x <- c()
-        for (par in names(config$par)) {
-          val <- best_par[best_par$par == par, "val"]
-          rng <- config$par[[par]]$range
-          best_x <- c(best_x, (val - rng[1]) / (rng[2] - rng[1]))
-        }
-        best_x <- matrix(best_x, 1)
-      }
-      run_ispso(config, best_x)
+      run_ispso(config, x)
+      0L
+    },
+    run_par = {
+      run_swatplus(config, x)
+      0L
+    },
+    run_best_par = {
+      run_swatplus(config, get_best_x(obj_txt))
       0L
     },
     get_best_obj = {
